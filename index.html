@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect — Student Community Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Uses the browser's installed system font so this page works without an internet connection. -->
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">CampusConnect</span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#explore" class="nav-link">Explore</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#resources" class="nav-link">Resources</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Search Bar -->
+                <div class="search-container hidden" id="searchContainer">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search groups, events..." />
+                    <button class="btn-search" id="searchBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Dark Mode Toggle -->
+                <button class="btn-icon" id="darkModeBtn" title="Toggle dark mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                
+                <!-- Notifications Bell -->
+                <button class="btn-icon btn-notification" id="notificationBtn" title="Notifications">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 4-3 7-3 7h18s-3-3-3-7"></path>
+                        <path d="M10 22v-6a2 2 0 0 1 4 0v6"></path>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+                
+                <button class="btn-icon" id="searchToggleBtn" title="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                
+                <button class="btn-secondary hidden" id="adminDashboardBtn" type="button">Admin dashboard</button>
+                <div class="nav-profile" id="navProfile">
+                    <img src="" alt="Profile" class="profile-img hidden" id="profileImage">
+                    <span class="profile-name hidden" id="profileName"></span>
+                    <button class="btn-logout hidden" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="app-sidebar hidden" id="appSidebar" aria-label="Portal navigation">
+        <div class="sidebar-heading"><span class="sidebar-mark">CC</span><div><strong>CampusConnect</strong><small>STUDENT PORTAL</small></div></div>
+        <p class="sidebar-label">WORKSPACE</p>
+        <button class="sidebar-link active" data-view="overview"><span>◫</span>Overview</button>
+        <button class="sidebar-link" data-view="community"><span>◉</span>Communities</button>
+        <button class="sidebar-link" data-view="events"><span>▦</span>Events</button>
+        <button class="sidebar-link" data-view="analytics"><span>⌁</span>Analytics</button>
+        <button class="sidebar-link" data-view="notifications"><span>♧</span>Notifications <b class="sidebar-count" id="sidebarNotificationCount">0</b></button>
+        <p class="sidebar-label sidebar-label-spaced">PERSONAL</p>
+        <button class="sidebar-link" data-view="resources"><span>▤</span>Resources</button>
+        <button class="sidebar-link" data-view="profile"><span>◎</span>My profile</button>
+        <button class="sidebar-link" data-view="settings"><span>⚙</span>Settings</button>
+        <button class="sidebar-link hidden" id="adminSidebarLink" type="button"><span>▣</span>Admin tools</button>
+        <div class="sidebar-account"><span class="sidebar-avatar" id="sidebarAvatar">S</span><div><strong id="sidebarUserName">Student</strong><small id="sidebarUserRole">Student account</small></div></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="dashboard-view portal-view is-current" id="dashboardView" data-view="overview">
+            <div class="dashboard-topline"><div><p class="dashboard-eyebrow">CAMPUS PULSE <span class="live-dot"></span> LIVE</p><h1 id="dashboardGreeting">Good afternoon</h1><p id="dashboardDate" class="dashboard-muted"></p></div><div class="dashboard-top-actions"><span class="updated-label">Updated <b id="lastUpdated">just now</b></span><button class="btn-outline" type="button" id="refreshDashboardBtn">↻ Refresh data</button></div></div>
+            <div class="dashboard-metrics">
+                <article class="metric-card"><div class="metric-top"><span>Student communities</span><span class="metric-icon">◉</span></div><strong id="dashGroupCount">0</strong><small>Active groups on campus</small></article>
+                <article class="metric-card"><div class="metric-top"><span>Community members</span><span class="metric-icon">♧</span></div><strong id="dashMemberCount">0</strong><small>Across all communities</small></article>
+                <article class="metric-card"><div class="metric-top"><span>Upcoming events</span><span class="metric-icon">▦</span></div><strong id="dashEventCount">0</strong><small>On the campus calendar</small></article>
+                <article class="metric-card metric-highlight"><div class="metric-top"><span>My communities</span><span class="metric-icon">✳</span></div><strong id="dashMyGroups">0</strong><small>Groups you’ve joined</small></article>
+            </div>
+            <div class="dashboard-grid">
+                <article class="panel-card activity-panel"><div class="panel-heading"><div><h2>Community activity</h2><p>Live demo · hover or focus a point for details</p></div><span class="chart-caption">ENGAGEMENT</span></div>
+                    <div class="line-chart-wrap"><div class="chart-y-labels"><span>High</span><span>Medium</span><span>Low</span></div><svg class="activity-chart" viewBox="0 0 620 220" preserveAspectRatio="none" role="img" aria-label="Community activity trend for the last seven days"><defs><linearGradient id="activityFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#648c7c" stop-opacity=".22"/><stop offset="1" stop-color="#648c7c" stop-opacity="0"/></linearGradient></defs><path class="chart-area" id="activityArea" d=""/><path class="chart-line" id="activityLine" d=""/><g id="activityDots"></g></svg></div><div class="chart-x-labels" id="activityLabels"></div>
+                </article>
+                <article class="panel-card membership-panel"><div class="panel-heading"><div><h2>Community size</h2><p>Members by group</p></div><button class="text-action" data-go-view="community">View all</button></div><div id="membershipBars" class="membership-bars"></div></article>
+                <article class="panel-card upcoming-panel"><div class="panel-heading"><div><h2>Coming up</h2><p>Your next campus moments</p></div><button class="text-action" data-go-view="events">All events</button></div><div id="upcomingEventsPreview" class="compact-event-list"></div></article>
+                <article class="panel-card activity-feed-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>What’s happening in your community</p></div><button class="text-action" data-go-view="notifications">See updates</button></div><div id="activityFeed" class="activity-feed"></div></article>
+            </div>
+        </section>
+
+        <section class="dashboard-view portal-view" id="analyticsView" data-view="analytics"><div class="view-heading"><p class="dashboard-eyebrow">CAMPUS INSIGHTS</p><h1>Analytics</h1><p>Engagement trends from your saved campus data.</p></div><div class="dashboard-grid analytics-grid"><article class="panel-card activity-panel"><div class="panel-heading"><div><h2>Weekly engagement</h2><p>Live demo · hover or focus a point for details</p></div></div><div class="line-chart-wrap"><div class="chart-y-labels"><span>High</span><span>Medium</span><span>Low</span></div><svg class="activity-chart" viewBox="0 0 620 220" preserveAspectRatio="none" role="img" aria-label="Weekly engagement chart"><defs><linearGradient id="analyticsFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#648c7c" stop-opacity=".22"/><stop offset="1" stop-color="#648c7c" stop-opacity="0"/></linearGradient></defs><path class="chart-area" id="analyticsArea" d=""/><path class="chart-line" id="analyticsLine" d=""/><g id="analyticsDots"></g></svg></div><div class="chart-x-labels" id="analyticsLabels"></div></article><article class="panel-card"><div class="panel-heading"><div><h2>Member distribution</h2><p>Current group membership</p></div></div><div id="analyticsBars" class="membership-bars"></div></article></div></section>
+
+        <section class="dashboard-view portal-view" id="notificationsView" data-view="notifications"><div class="view-heading"><p class="dashboard-eyebrow">YOUR CAMPUS</p><h1>Notifications</h1><p>Event reminders and updates from your communities.</p></div><article class="panel-card notifications-card"><div class="panel-heading"><div><h2>Updates</h2><p id="notificationSummary">You’re all caught up.</p></div><button class="btn-outline" id="markNotificationsRead" type="button">Mark all read</button></div><div id="notificationList" class="notification-list"></div></article></section>
+
+        <section class="dashboard-view portal-view" id="profileView" data-view="profile"><div class="view-heading"><p class="dashboard-eyebrow">YOUR ACCOUNT</p><h1>My profile</h1><p>Keep your campus profile up to date.</p></div><div class="profile-layout"><article class="panel-card profile-card"><div class="profile-avatar-large" id="profileAvatarLarge">S</div><h2 id="profileDisplayName">Student</h2><p id="profileDisplayRole">Student account</p><span class="profile-member-since" id="profileMemberSince">CampusConnect member</span></article><form class="panel-card profile-form" id="profileForm"><h2>Profile details</h2><label for="profileFullName">Full name</label><input id="profileFullName" name="name" required maxlength="60"><label for="profileEmailAddress">Email address</label><input id="profileEmailAddress" name="email" type="email" readonly><label for="profileBioText">About you</label><textarea id="profileBioText" name="bio" rows="4" maxlength="240" placeholder="What are you studying or interested in?"></textarea><button class="btn-primary" type="submit">Save profile</button></form></div></section>
+
+        <section class="dashboard-view portal-view" id="settingsView" data-view="settings"><div class="view-heading"><p class="dashboard-eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p>Choose how CampusConnect looks and keeps you updated.</p></div><div class="settings-list"><article class="panel-card setting-row"><div><h2>Appearance</h2><p>Switch between light and dark themes.</p></div><button class="theme-switch" id="settingsThemeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false"><span></span></button></article><article class="panel-card setting-row"><div><h2>Event reminders</h2><p>Show upcoming events in your notifications.</p></div><label class="toggle-control"><input id="eventReminderSetting" type="checkbox" checked><span></span></label></article><article class="panel-card setting-row"><div><h2>Community updates</h2><p>Receive notices when you join or leave a group.</p></div><label class="toggle-control"><input id="communityUpdateSetting" type="checkbox" checked><span></span></label></article><article class="panel-card setting-row"><div><h2>Local demo data</h2><p>Your account and activity are saved in this browser.</p></div><button class="btn-outline" id="clearLocalDataBtn" type="button">Clear my activity</button></article></div></section>
+
+        <!-- Hero Section -->
+        <section class="hero portal-view" id="home" data-view="home">
+            <div class="hero-content">
+                <span class="hero-eyebrow">A better campus starts together</span>
+                <h1 class="hero-title">Welcome to CampusConnect</h1>
+                <p class="hero-subtitle">Your gateway to the student community. Connect, explore, and grow.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary btn-large" id="getStartedBtn">Get Started</button>
+                    <button class="btn-secondary btn-large" id="exploreMoreBtn">Explore More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-animation">
+                    <div class="floating-card card1">
+                        <span class="card-icon">📚</span>
+                        <span class="card-text">Resources</span>
+                    </div>
+                    <div class="floating-card card2">
+                        <span class="card-icon">👥</span>
+                        <span class="card-text">Community</span>
+                    </div>
+                    <div class="floating-card card3">
+                        <span class="card-icon">🎉</span>
+                        <span class="card-text">Events</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Section -->
+        <section class="explore-section portal-view" id="explore" data-view="explore">
+            <div class="container">
+                <h2 class="section-title">Explore Categories</h2>
+                <p class="section-subtitle">Discover clubs, societies, and groups on campus</p>
+                
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories will be dynamically loaded -->
+                </div>
+
+                <div class="category-detail-modal hidden" id="categoryModal">
+                    <div class="modal-overlay">
+                        <div class="modal-content">
+                            <button class="modal-close" id="modalClose">&times;</button>
+                            <div class="modal-body" id="modalBody"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section class="community-section portal-view" id="community" data-view="community">
+            <div class="container">
+                <h2 class="section-title">Community Groups</h2>
+                <p class="section-subtitle">Join groups and connect with like-minded students</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalGroups">0</span>
+                        <span class="stat-label">Active Groups</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalMembers">0</span>
+                        <span class="stat-label">Members</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="activeDiscussions">0</span>
+                        <span class="stat-label">Active Discussions</span>
+                    </div>
+                </div>
+
+                <div class="groups-list" id="groupsList"></div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section class="events-section portal-view" id="events" data-view="events">
+            <div class="container">
+                <h2 class="section-title">Upcoming Events</h2>
+                <p class="section-subtitle">Never miss a campus event</p>
+                
+                <div class="events-grid" id="eventsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="resources-section portal-view" id="resources" data-view="resources">
+            <div class="container">
+                <h2 class="section-title">Student Resources</h2>
+                <p class="section-subtitle">Access tools, guides, and support services</p>
+                
+                <div class="resources-grid" id="resourcesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>About CampusConnect</h3>
+                        <p>Your all-in-one student community portal connecting students, clubs, and campus resources.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#explore">Explore</a></li>
+                            <li><a href="#community">Community</a></li>
+                            <li><a href="#events">Events</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact</h3>
+                        <p>Email: support@campusconnect.edu</p>
+                        <p>Phone: +91 123 456 7890</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 CampusConnect. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay hidden" id="loginModal">
+        <div class="modal-content modal-login">
+            <button class="modal-close" id="loginClose">&times;</button>
+            <div class="auth-brand">Campus<span>Connect</span></div>
+            <div class="auth-illustration" aria-hidden="true">
+                <svg viewBox="0 0 520 460" role="presentation">
+                    <path d="M64 365c48-36 100-34 145-2s103 36 155 2 86-34 113-12v42H64z" fill="#e9e2d5"/>
+                    <path d="M82 368l44-82 33 47 42-115 50 115 41-78 48 112z" fill="#60594e"/>
+                    <path d="M165 345l36-124 50 124z" fill="#827967"/>
+                    <path d="M203 283v-95m-28 40 28-14 30 10m-30-44-22-22m22 30 27-32" fill="none" stroke="#51483b" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M202 170c-31 8-44-3-45-20 25-7 39 0 45 20m6-14c-4-25 9-39 27-40 6 21-5 34-27 40m-22 41c-27 5-42-6-42-23 23-5 38 3 42 23m37-26c-3-21 9-33 26-34 5 19-5 30-26 34" fill="#b6a36f"/>
+                    <path d="M110 371h296M143 385h232" stroke="#aab4ad" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="89" cy="221" r="10" fill="#d58b3b"/><circle cx="426" cy="307" r="7" fill="#b6a36f"/>
+                </svg>
+            </div>
+            <h2 class="modal-title">Welcome Back!</h2>
+            <p class="auth-caption">Sign in to your campus community.</p>
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="student@campus.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Sign in</button>
+            </form>
+            <div class="modal-footer">
+                <p>New to CampusConnect? <button type="button" class="auth-link" id="showRegisterBtn" onclick="switchAuthView('register')">Create an account</button></p>
+                <p class="demo-hint">Demo: admin@campus.edu / admin · student@campus.edu / student</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay hidden" id="registerModal">
+        <div class="modal-content modal-register">
+            <button class="modal-close" id="registerClose">&times;</button>
+            <div class="auth-brand">CampusConnect</div>
+            <p class="auth-kicker">YOUR CAMPUS, CONNECTED</p>
+            <h2 class="modal-title">Create your account</h2>
+            <form id="registerForm" class="modal-form">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="student@campus.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create account</button>
+            </form>
+            <p class="auth-return">Already have an account? <button type="button" class="auth-link" id="showLoginBtn" onclick="switchAuthView('login')">Sign in</button></p>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal-overlay modal-add-event hidden" id="addEventModal">
+        <div class="modal-content modal-event-form">
+            <button class="modal-close" id="addEventClose">&times;</button>
+            <h2 class="modal-title">Add New Event</h2>
+            <form id="addEventForm" class="modal-form">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" placeholder="Enter event title" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Date & Time</label>
+                    <input type="datetime-local" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" placeholder="Enter location" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="4" placeholder="Event description" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Group Modal -->
+    <div class="modal-overlay modal-add-group hidden" id="addGroupModal">
+        <div class="modal-content modal-group-form">
+            <button class="modal-close" id="addGroupClose">&times;</button>
+            <h2 class="modal-title">Add New Group</h2>
+            <form id="addGroupForm" class="modal-form">
+                <div class="form-group">
+                    <label for="groupName">Group Name</label>
+                    <input type="text" id="groupName" placeholder="Enter group name" required>
+                </div>
+                <div class="form-group">
+                    <label for="groupDescription">Description</label>
+                    <textarea id="groupDescription" rows="3" placeholder="Group description" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Group</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
+
