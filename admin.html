@@ -1,0 +1,164 @@
+<!-- Admin Panel Modal -->
+<div class="modal-overlay modal-admin hidden" id="adminModal">
+    <div class="modal-content modal-admin-panel">
+        <button class="modal-close" id="adminClose">&times;</button>
+        <h2 class="modal-title">Admin Dashboard</h2>
+        
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="users">Users</button>
+            <button class="tab-btn" data-tab="groups">Groups</button>
+            <button class="tab-btn" data-tab="events">Events</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+        </div>
+        
+        <div class="admin-content">
+            <!-- Overview Tab -->
+            <div class="admin-tab-content active" id="overviewTab">
+                <div class="stats-grid admin-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="adminTotalUsers">0</span>
+                        <span class="stat-label">Total Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="adminTotalGroups">0</span>
+                        <span class="stat-label">Total Groups</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="adminTotalEvents">0</span>
+                        <span class="stat-label">Total Events</span>
+                    </div>
+                </div>
+                
+                <h3>Quick Actions</h3>
+                <div class="quick-actions-grid">
+                    <button class="btn-primary" onclick="openAddEventModal()">+ Add Event</button>
+                    <button class="btn-secondary" onclick="openAddGroupModal()">+ Add Group</button>
+                    <button class="btn-tertiary">+ Add User</button>
+                </div>
+            </div>
+            
+            <!-- Users Tab -->
+            <div class="admin-tab-content" id="usersTab">
+                <div class="users-list" id="adminUsersList"></div>
+            </div>
+            
+            <!-- Groups Tab -->
+            <div class="admin-tab-content" id="groupsTab">
+                <div class="groups-admin-list" id="adminGroupsList"></div>
+            </div>
+            
+            <!-- Events Tab -->
+            <div class="admin-tab-content" id="eventsTab">
+                <div class="events-admin-list" id="adminEventsList"></div>
+            </div>
+            
+            <!-- Settings Tab -->
+            <div class="admin-tab-content" id="settingsTab">
+                <h3>Portal Settings</h3>
+                <form class="settings-form">
+                    <div class="form-group">
+                        <label for="portalName">Portal Name</label>
+                        <input type="text" id="portalName" value="CampusConnect" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="portalTagline">Tagline</label>
+                        <input type="text" id="portalTagline" value="Your gateway to the student community">
+                    </div>
+                    <div class="form-group">
+                        <label for="supportEmail">Support Email</label>
+                        <input type="email" id="supportEmail" value="support@campusconnect.edu">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Panel Styles -->
+<style>
+    .modal-admin-panel {
+        max-width: 900px;
+    }
+    
+    .admin-tabs {
+        display: flex;
+        gap: 0.5em;
+        margin-bottom: 2em;
+        border-bottom: 2px solid var(--light);
+        padding-bottom: 0.5em;
+    }
+    
+    .tab-btn {
+        padding: 0.75em 1.25em;
+        background: transparent;
+        border: none;
+        font-weight: 600;
+        color: var(--gray);
+        cursor: pointer;
+        border-radius: var(--radius-sm);
+        transition: var(--transition-fast);
+    }
+    
+    .tab-btn:hover {
+        background: var(--light);
+        color: var(--dark);
+    }
+    
+    .tab-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+    
+    .admin-tab-content {
+        display: none;
+    }
+    
+    .admin-tab-content.active {
+        display: block;
+    }
+    
+    .users-list, .groups-admin-list, .events-admin-list {
+        display: grid;
+        gap: 1rem;
+    }
+    
+    .user-card, .group-admin-card, .event-admin-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.5em;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .user-header {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        margin-bottom: 0.75em;
+    }
+    
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .user-info h4 {
+        margin-bottom: 0.25em;
+    }
+    
+    .user-info p {
+        color: var(--gray);
+        font-size: 0.875rem;
+    }
+</style>
+
+<!-- Toast Notification -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- Scripts -->
+<script src="app.js"></script>
+</body>
+</html>
