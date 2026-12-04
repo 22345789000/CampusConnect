@@ -1,0 +1,20 @@
+# Generated review artifacts
+/offline-review-package/
+/CampusConnect-Offline-Review.zip
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
